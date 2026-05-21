@@ -1,0 +1,50 @@
+id: "001"
+title: "设计一个二输入与门"
+difficulty: easy
+category: combinational
+tags: [gate, basic]
+description: |
+  设计一个模块 and_gate，实现二输入与门。
+  - 输入：a, b（各1位）
+  - 输出：y = a & b
+template: |
+  module and_gate(
+    input a,
+    input b,
+    output y
+  );
+    // 在此处编写代码
+
+  endmodule
+testbench: |
+  module tb;
+    reg a, b;
+    wire y;
+    and_gate uut(.a(a), .b(b), .y(y));
+    initial begin
+      $dumpfile("wave.vcd");
+      $dumpvars(0, tb);
+      a=0; b=0; #10;
+      a=0; b=1; #10;
+      a=1; b=0; #10;
+      a=1; b=1; #10;
+      $finish;
+    end
+  endmodule
+expected_output:
+  - {time: 5, y: 0}
+  - {time: 15, y: 0}
+  - {time: 25, y: 0}
+  - {time: 35, y: 1}
+answer: |
+  module and_gate(
+    input a,
+    input b,
+    output y
+  );
+    assign y = a & b;
+  endmodule
+hints:
+  - "与门的真值表：只有两个输入都为1时输出才为1"
+  - "Verilog 中按位与运算符是 &"
+knowledge_link: "/learn/combinational/gates"

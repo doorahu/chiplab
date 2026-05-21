@@ -1,0 +1,53 @@
+id: "002"
+title: "设计一个2选1多路选择器"
+difficulty: easy
+category: combinational
+tags: [mux, basic]
+description: |
+  设计一个模块 mux2to1，实现2选1多路选择器。
+  - 输入：a, b（数据输入），sel（选择信号）
+  - 输出：当 sel=0 时 y=a，当 sel=1 时 y=b
+template: |
+  module mux2to1(
+    input a,
+    input b,
+    input sel,
+    output y
+  );
+    // 在此处编写代码
+
+  endmodule
+testbench: |
+  module tb;
+    reg a, b, sel;
+    wire y;
+    mux2to1 uut(.a(a), .b(b), .sel(sel), .y(y));
+    initial begin
+      $dumpfile("wave.vcd");
+      $dumpvars(0, tb);
+      a=1; b=0; sel=0; #10;
+      a=1; b=0; sel=1; #10;
+      a=0; b=1; sel=0; #10;
+      a=0; b=1; sel=1; #10;
+      $finish;
+    end
+  endmodule
+expected_output:
+  - {time: 5, y: 1}
+  - {time: 15, y: 0}
+  - {time: 25, y: 0}
+  - {time: 35, y: 1}
+answer: |
+  module mux2to1(
+    input a,
+    input b,
+    input sel,
+    output y
+  );
+    assign y = sel ? b : a;
+  endmodule
+hints:
+  - "多路选择器根据选择信号决定输出哪个输入"
+  - "可以用三目运算符 ? : 实现"
+  - "也可以用 assign y = sel ? b : a;"
+knowledge_link: "/learn/combinational/mux"

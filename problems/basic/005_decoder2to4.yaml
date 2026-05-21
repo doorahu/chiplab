@@ -1,0 +1,50 @@
+id: "005"
+title: "设计一个2-4译码器"
+difficulty: easy
+category: combinational
+tags: [decoder, basic]
+description: |
+  设计一个模块 decoder2to4，实现2-4译码器。
+  - 输入：in[1:0]（2位输入）
+  - 输出：out[3:0]（4位独热码输出）
+  - 只有 in 对应的那一位输出为1，其余为0
+template: |
+  module decoder2to4(
+    input [1:0] in,
+    output [3:0] out
+  );
+    // 在此处编写代码
+
+  endmodule
+testbench: |
+  module tb;
+    reg [1:0] in;
+    wire [3:0] out;
+    decoder2to4 uut(.in(in), .out(out));
+    initial begin
+      $dumpfile("wave.vcd");
+      $dumpvars(0, tb);
+      in=2'b00; #10;
+      in=2'b01; #10;
+      in=2'b10; #10;
+      in=2'b11; #10;
+      $finish;
+    end
+  endmodule
+expected_output:
+  - {time: 5, out: 1}
+  - {time: 15, out: 2}
+  - {time: 25, out: 4}
+  - {time: 35, out: 8}
+answer: |
+  module decoder2to4(
+    input [1:0] in,
+    output [3:0] out
+  );
+    assign out = 4'b0001 << in;
+  endmodule
+hints:
+  - "译码器将二进制输入转换为独热码输出"
+  - "可以用左移操作符: assign out = 4'b0001 << in;"
+  - "也可以用 case 语句"
+knowledge_link: "/learn/combinational/decoder"

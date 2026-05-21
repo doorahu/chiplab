@@ -1,0 +1,64 @@
+id: "004"
+title: "设计一个全加器"
+difficulty: easy
+category: combinational
+tags: [adder, basic]
+description: |
+  设计一个模块 full_adder，实现全加器。
+  - 输入：a, b, cin（进位输入）
+  - 输出：sum（和），cout（进位输出）
+template: |
+  module full_adder(
+    input a,
+    input b,
+    input cin,
+    output sum,
+    output cout
+  );
+    // 在此处编写代码
+
+  endmodule
+testbench: |
+  module tb;
+    reg a, b, cin;
+    wire sum, cout;
+    full_adder uut(.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
+    initial begin
+      $dumpfile("wave.vcd");
+      $dumpvars(0, tb);
+      a=0; b=0; cin=0; #10;
+      a=0; b=1; cin=0; #10;
+      a=1; b=0; cin=0; #10;
+      a=1; b=1; cin=0; #10;
+      a=0; b=0; cin=1; #10;
+      a=0; b=1; cin=1; #10;
+      a=1; b=0; cin=1; #10;
+      a=1; b=1; cin=1; #10;
+      $finish;
+    end
+  endmodule
+expected_output:
+  - {time: 5, sum: 0, cout: 0}
+  - {time: 15, sum: 1, cout: 0}
+  - {time: 25, sum: 1, cout: 0}
+  - {time: 35, sum: 0, cout: 1}
+  - {time: 45, sum: 1, cout: 0}
+  - {time: 55, sum: 0, cout: 1}
+  - {time: 65, sum: 0, cout: 1}
+  - {time: 75, sum: 1, cout: 1}
+answer: |
+  module full_adder(
+    input a,
+    input b,
+    input cin,
+    output sum,
+    output cout
+  );
+    assign sum = a ^ b ^ cin;
+    assign cout = (a & b) | (a & cin) | (b & cin);
+  endmodule
+hints:
+  - "全加器比半加器多一个进位输入 cin"
+  - "sum = a ^ b ^ cin"
+  - "cout = (a & b) | (a & cin) | (b & cin)"
+knowledge_link: "/learn/combinational/adder"
